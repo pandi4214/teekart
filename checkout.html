@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TeeKart – Checkout</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f1f3f6;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  align-items:center;
+  background:#2874f0;
+  padding:10px 20px;
+  color:#fff;
+}
+.logo{
+  font-size:22px;
+  font-weight:bold;
+}
+.search{
+  margin:0 20px;
+  flex:1;
+  padding:8px;
+  border-radius:4px;
+  border:none;
+}
+.cart-link{
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* CHECKOUT */
+.box{
+  max-width:500px;
+  background:#fff;
+  margin:30px auto;
+  padding:20px;
+  border-radius:8px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+}
+
+button{
+  width:100%;
+  background:#fb641b;
+  color:#fff;
+  border:none;
+  padding:14px;
+  font-size:16px;
+  cursor:pointer;
+  border-radius:4px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">TeeKart</div>
+  <input class="search" type="text" placeholder="Search for products">
+  <a href="cart.html" class="cart-link">🛒 Cart</a>
+</div>
+
+<!-- CHECKOUT FORM -->
+<div class="box">
+  <h2>Delivery Address</h2>
+
+  <input type="text" placeholder="Full Name" required>
+  <input type="text" placeholder="Mobile Number" required>
+  <input type="text" placeholder="Address" required>
+  <input type="text" placeholder="Pincode" required>
+
+  <button onclick="placeOrder()">Confirm Order</button>
+</div>
+
+<script>
+function placeOrder(){
+  localStorage.removeItem("cart");
+  window.location.href = "success.html";
+}
+</script>
+
+</body>
+</html>
